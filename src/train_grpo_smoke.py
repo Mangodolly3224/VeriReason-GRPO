@@ -32,14 +32,26 @@ def load_gsm8k_smoke(n_samples: int = 50):
 def main():
     dataset = load_gsm8k_smoke(n_samples=50)
     peft_config = LoraConfig(
-        r=16, lora_alpha=32, target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
-        lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
+        r=16,
+        lora_alpha=32,
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+        lora_dropout=0.05,
+        bias="none",
+        task_type="CAUSAL_LM",
     )
     training_args = GRPOConfig(
-        output_dir=OUTPUT_DIR, learning_rate=5e-6, per_device_train_batch_size=1,
-        gradient_accumulation_steps=4, num_generations=4, 
-        max_completion_length=256, max_steps=20, logging_steps=1, save_steps=20,
-        fp16=torch.cuda.is_available(), report_to="none",
+        output_dir=OUTPUT_DIR,
+        learning_rate=5e-6,
+        per_device_train_batch_size=1,
+        gradient_accumulation_steps=4,
+        num_generations=4,
+        max_completion_length=256,
+        max_steps=20,
+        logging_steps=1,
+        save_steps=20,
+        fp16=torch.cuda.is_available(),
+        bf16=False,
+        report_to="none",
     )
     trainer = GRPOTrainer(
         model=MODEL_NAME,
