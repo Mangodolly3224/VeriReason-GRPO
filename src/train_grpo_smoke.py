@@ -37,7 +37,7 @@ def main():
     )
     training_args = GRPOConfig(
         output_dir=OUTPUT_DIR, learning_rate=5e-6, per_device_train_batch_size=1,
-        gradient_accumulation_steps=4, num_generations=4, max_prompt_length=256,
+        gradient_accumulation_steps=4, num_generations=4, 
         max_completion_length=256, max_steps=20, logging_steps=1, save_steps=20,
         fp16=torch.cuda.is_available(), report_to="none",
     )
