@@ -5,3 +5,8 @@ outputs/
 checkpoints/
 wandb/
 .DS_Store
+
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+data/processed/*.jsonl
